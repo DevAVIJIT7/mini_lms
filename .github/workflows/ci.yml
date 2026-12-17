@@ -67,7 +67,8 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-
+    env:
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
     services:
       postgres:
         image: postgres
@@ -106,7 +107,8 @@ jobs:
 
   system-test:
     runs-on: ubuntu-latest
-
+    env:
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
     services:
       postgres:
         image: postgres
