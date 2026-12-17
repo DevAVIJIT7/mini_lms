@@ -70,3 +70,8 @@ gem "dotenv-rails", groups: [:development, :test]
 gem "omniauth"
 gem "omniauth_openid_connect"
 gem "omniauth-rails_csrf_protection"
+
+# payment
+gem 'stripe'
+
+gem "tailwindcss-rails", "~> 4.7"

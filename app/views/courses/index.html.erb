@@ -1,0 +1,22 @@
+
+<div class="mx-auto max-w-7xl py-8">
+
+  <div class="mb-10">
+    <h1 class="text-3xl font-bold tracking-tight text-gray-900">
+      Explore Courses
+    </h1>
+
+    <p class="mt-2 text-gray-600">
+      Learn new skills with our expert-led courses.
+    </p>
+  </div>
+
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <% @courses.each do |course| %>
+      <%= render "course",
+        course: course,
+        cart_course_ids: @cart_course_ids,
+        enrolled_course_ids: @enrolled_course_ids %>
+    <% end %>
+  </div>
+</div>

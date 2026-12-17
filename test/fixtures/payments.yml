@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  order: one
+  stripe_payment_intent_id: MyString
+  amount_cents: 1
+  currency: MyString
+  status: MyString
+
+two:
+  order: two
+  stripe_payment_intent_id: MyString
+  amount_cents: 1
+  currency: MyString
+  status: MyString
