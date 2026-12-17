@@ -1,0 +1,289 @@
+
+<div class="min-h-screen bg-gray-50 px-4 py-10 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-6xl">
+
+    <!-- Header -->
+    <div class="mb-8">
+      <%= link_to "← Back to order",
+          order_path(@order),
+          class: "text-sm font-medium text-indigo-600 hover:text-indigo-800" %>
+
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-gray-900">
+        Checkout
+      </h1>
+
+      <p class="mt-2 text-sm text-gray-600">
+        Order #<%= @order.id %>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+
+      <!-- Main payment section -->
+      <div class="lg:col-span-2">
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+
+          <% if @payment_succeeded %>
+
+            <!-- Payment successful -->
+            <div class="py-10 text-center">
+              <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+                <svg
+                  class="h-8 w-8 text-green-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+
+              <h2 class="mt-6 text-2xl font-bold text-gray-900">
+                Payment Successful!
+              </h2>
+
+              <p class="mt-3 text-gray-600">
+                Your payment has been received successfully.
+              </p>
+
+              <p class="mt-2 text-sm text-gray-500">
+                Order #<%= @order.id %>
+              </p>
+
+              <div class="mt-8">
+                <%= link_to "View Order",
+                    order_path(@order),
+                    class: "inline-flex items-center justify-center rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700" %>
+              </div>
+            </div>
+
+          <% elsif @client_secret.present? %>
+
+            <!-- Stripe Payment Element -->
+            <div>
+              <div class="mb-6">
+                <h2 class="text-xl font-semibold text-gray-900">
+                  Payment details
+                </h2>
+
+                <p class="mt-1 text-sm text-gray-500">
+                  Enter your card details to complete your purchase.
+                </p>
+              </div>
+
+              <div
+                id="stripe-payment"
+                data-client-secret="<%= @client_secret %>"
+                data-publishable-key="<%= Rails.application.credentials.dig(:stripe, :publishable_key) || ENV["STRIPE_PUBLISHABLE_KEY"] %>"
+                data-return-url="<%= order_payment_url(@order, host: request.host, protocol: request.protocol) %>"
+              >
+                <div id="payment-element">
+                  <div class="animate-pulse rounded-lg bg-gray-100 p-6 text-sm text-gray-500">
+                    Loading payment form...
+                  </div>
+                </div>
+
+                <div
+                  id="payment-message"
+                  class="mt-4 text-sm text-red-600"
+                  role="alert"
+                  aria-live="polite"
+                ></div>
+
+                <button
+                  id="submit-payment"
+                  type="button"
+                  class="mt-6 w-full rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Pay <%= number_to_currency(@order.amount_cents / 100.0, unit: "₹") %>
+                </button>
+              </div>
+            </div>
+
+          <% else %>
+
+            <!-- Billing details form -->
+            <div>
+              <h2 class="text-xl font-semibold text-gray-900">
+                Billing information
+              </h2>
+
+              <p class="mt-1 text-sm text-gray-500">
+                Please provide your billing details before continuing to payment.
+              </p>
+
+              <%= form_with(
+                    url: order_payment_path(@order),
+                    method: :post,
+                    scope: :billing,
+                    local: true,
+                    data: { turbo: false },
+                    class: "mt-6 space-y-5"
+                  ) do |form| %>
+
+                <div>
+                  <%= form.label :name,
+                      "Full name",
+                      class: "block text-sm font-medium text-gray-700" %>
+
+                  <%= form.text_field :name,
+                      value: current_user.billing_name,
+                      required: true,
+                      autocomplete: "name",
+                      class: "mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+                </div>
+
+                <div>
+                  <%= form.label :address_line1,
+                      "Address line 1",
+                      class: "block text-sm font-medium text-gray-700" %>
+
+                  <%= form.text_field :address_line1,
+                      value: current_user.billing_address_line1,
+                      required: true,
+                      autocomplete: "address-line1",
+                      class: "mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+                </div>
+
+                <div>
+                  <%= form.label :address_line2,
+                      "Address line 2 (optional)",
+                      class: "block text-sm font-medium text-gray-700" %>
+
+                  <%= form.text_field :address_line2,
+                      value: current_user.billing_address_line2,
+                      autocomplete: "address-line2",
+                      class: "mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <%= form.label :city,
+                        "City",
+                        class: "block text-sm font-medium text-gray-700" %>
+
+                    <%= form.text_field :city,
+                        value: current_user.billing_city,
+                        required: true,
+                        autocomplete: "address-level2",
+                        class: "mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+                  </div>
+
+                  <div>
+                    <%= form.label :state,
+                        "State",
+                        class: "block text-sm font-medium text-gray-700" %>
+
+                    <%= form.text_field :state,
+                        value: current_user.billing_state,
+                        required: true,
+                        autocomplete: "address-level1",
+                        class: "mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <%= form.label :postal_code,
+                        "Postal code",
+                        class: "block text-sm font-medium text-gray-700" %>
+
+                    <%= form.text_field :postal_code,
+                        value: current_user.billing_postal_code,
+                        required: true,
+                        autocomplete: "postal-code",
+                        class: "mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+                  </div>
+
+                  <div>
+                    <%= form.label :country,
+                        "Country code",
+                        class: "block text-sm font-medium text-gray-700" %>
+
+                    <%= form.text_field :country,
+                        value: current_user.billing_country.presence || "IN",
+                        required: true,
+                        maxlength: 2,
+                        autocomplete: "country",
+                        class: "mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 uppercase shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+                  </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-6">
+                  <button
+                    type="submit"
+                    class="w-full rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                  >
+                    Continue to payment
+                  </button>
+                </div>
+
+              <% end %>
+            </div>
+
+          <% end %>
+
+        </div>
+      </div>
+
+      <!-- Order summary -->
+      <div class="lg:col-span-1">
+        <div class="sticky top-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+
+          <h2 class="text-lg font-semibold text-gray-900">
+            Order summary
+          </h2>
+
+          <div class="mt-6 space-y-5">
+            <% @order.order_items.each do |item| %>
+              <div class="flex justify-between gap-4">
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-gray-900">
+                    <%= item.title %>
+                  </p>
+
+                  <p class="mt-1 text-xs text-gray-500">
+                    Quantity: <%= item.quantity %>
+                  </p>
+                </div>
+
+                <p class="shrink-0 text-sm font-medium text-gray-900">
+                  <%= number_to_currency(
+                        item.unit_price_cents * item.quantity / 100.0,
+                        unit: "₹"
+                      ) %>
+                </p>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="my-6 border-t border-gray-200"></div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-base font-semibold text-gray-900">
+              Total
+            </span>
+
+            <span class="text-xl font-bold text-gray-900">
+              <%= number_to_currency(
+                    @order.amount_cents / 100.0,
+                    unit: "₹"
+                  ) %>
+            </span>
+          </div>
+
+          <p class="mt-4 text-xs text-gray-500">
+            Secure payment powered by Stripe.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

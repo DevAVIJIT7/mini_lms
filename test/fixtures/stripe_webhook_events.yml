@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  stripe_event_id: MyString
+  event_type: MyString
+  processed_at: 2026-12-17 10:18:48
+
+two:
+  stripe_event_id: MyString
+  event_type: MyString
+  processed_at: 2026-12-17 10:18:48

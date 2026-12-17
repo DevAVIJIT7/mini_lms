@@ -1,0 +1,17 @@
+
+<%= turbo_stream.replace "cart_contents" do %>
+  <%= render "carts/contents", cart: @cart %>
+<% end %>
+
+<%= turbo_stream.update "cart_count", @cart_items.size %>
+
+<%= turbo_stream.update "flash" do %>
+  <p><%= @message %></p>
+<% end %>
+
+<%= turbo_stream.replace dom_id(@course, :card) do %>
+  <%= render "courses/course",
+      course: @course,
+      cart_course_ids: @cart_course_ids,
+      enrolled_course_ids: @enrolled_course_ids %>
+<% end %>
