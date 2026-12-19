@@ -67,7 +67,13 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-
+    environment: TEST
+    env:
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+      MINI_AMS_CLIENT_ID: ${{ secrets.MINI_AMS_CLIENT_ID }}
+      MINI_AMS_CLIENT_SECRET: ${{ secrets.MINI_AMS_CLIENT_SECRET }}
+      STRIPE_CURRENCY: ${{ vars.STRIPE_CURRENCY }}
+      STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
     services:
       postgres:
         image: postgres
@@ -102,11 +108,19 @@ jobs:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
           # REDIS_URL: redis://localhost:6379/0
-        run: bin/rails db:test:prepare test
+        run: |
+          bin/rails db:test:prepare
+          bundle exec rspec
 
   system-test:
     runs-on: ubuntu-latest
-
+    environment: TEST
+    env:
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+      MINI_AMS_CLIENT_ID: ${{ secrets.MINI_AMS_CLIENT_ID }}
+      MINI_AMS_CLIENT_SECRET: ${{ secrets.MINI_AMS_CLIENT_SECRET }}
+      STRIPE_CURRENCY: ${{ vars.STRIPE_CURRENCY }}
+      STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
     services:
       postgres:
         image: postgres

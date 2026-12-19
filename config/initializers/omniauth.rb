@@ -1,4 +1,4 @@
-OmniAuth.config.allowed_hosts = ["localhost"]
+OmniAuth.config.allowed_hosts = [ "localhost" ]
 # OmniAuth.config.allowed_request_methods = [:get, :post]
 
 Rails.application.config.middleware.use OmniAuth::Builder do

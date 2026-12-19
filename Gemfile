@@ -65,13 +65,22 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "dotenv-rails", groups: [:development, :test]
+gem "dotenv-rails", groups: [ :development, :test ]
 
 gem "omniauth"
 gem "omniauth_openid_connect"
 gem "omniauth-rails_csrf_protection"
 
 # payment
-gem 'stripe'
+gem "stripe"
 
+# UI
 gem "tailwindcss-rails", "~> 4.7"
+
+# Tests
+group :development, :test do
+  gem "rspec-rails"
+  gem "factory_bot_rails"
+  gem "shoulda-matchers"
+  gem "webmock"
+end

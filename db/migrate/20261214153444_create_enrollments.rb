@@ -14,7 +14,7 @@ class CreateEnrollments < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :enrollments, [:user_id, :course_id],
+    add_index :enrollments, [ :user_id, :course_id ],
               unique: true
 
     add_index :enrollments, :order_item_id,
