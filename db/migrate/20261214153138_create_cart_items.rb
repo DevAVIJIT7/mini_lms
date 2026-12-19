@@ -7,7 +7,7 @@ class CreateCartItems < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :cart_items, [:cart_id, :course_id],
+    add_index :cart_items, [ :cart_id, :course_id ],
               unique: true
   end
 end

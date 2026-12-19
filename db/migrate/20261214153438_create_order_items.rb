@@ -17,7 +17,7 @@ class CreateOrderItems < ActiveRecord::Migration[8.1]
                          "unit_price_cents > 0 AND quantity > 0",
                          name: "order_items_valid_price_quantity"
 
-    add_index :order_items, [:order_id, :course_id],
+    add_index :order_items, [ :order_id, :course_id ],
               unique: true
   end
 end
