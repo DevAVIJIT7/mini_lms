@@ -10,9 +10,28 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_044848) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_064158) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "assets", force: :cascade do |t|
+    t.string "attachable_type"
+    t.bigint "attachable_id"
+    t.string "s3_key", null: false
+    t.string "filename", null: false
+    t.string "content_type", null: false
+    t.bigint "byte_size"
+    t.string "checksum"
+    t.string "status", default: "pending", null: false
+    t.string "purpose", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id"
+    t.index ["attachable_type", "attachable_id", "purpose"], name: "index_assets_on_attachable_type_and_attachable_id_and_purpose"
+    t.index ["attachable_type", "attachable_id"], name: "index_assets_on_attachable"
+    t.index ["s3_key"], name: "index_assets_on_s3_key", unique: true
+    t.index ["user_id"], name: "index_assets_on_user_id"
+  end
 
   create_table "cart_items", force: :cascade do |t|
     t.bigint "cart_id", null: false
@@ -128,6 +147,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_044848) do
     t.index ["provider", "uid"], name: "index_users_on_provider_and_uid", unique: true
   end
 
+  add_foreign_key "assets", "users"
   add_foreign_key "cart_items", "carts"
   add_foreign_key "cart_items", "courses"
   add_foreign_key "carts", "users"

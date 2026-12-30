@@ -26,16 +26,14 @@ development:
   primary:
     <<: *default
     database: mini_lms_development
-    host: localhost
-    port: 5432
-    username: avijitmajhi
+    username: postgres
+    password: root
 
   primary_replica:
     <<: *default
-    database: mini_lms_development
-    host: localhost
-    port: 5433
-    username: avijitmajhi
+    database: mini_lms_development_replica
+    username: mini_lms_readonly
+    password: readonly
     replica: true
 
   # The specified database role being used to connect to PostgreSQL.

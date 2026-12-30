@@ -16,14 +16,16 @@ class ApplicationController < ActionController::Base
   def current_cart
     return unless current_user
 
-    @current_cart ||= current_user.carts.find_or_create_by!(
-      status: :active
-    )
+    @current_cart ||= ApplicationRecord.connected_to(role: :writing) do
+      current_user.carts.find_or_create_by!(
+        status: :active
+      )
+    end
   end
 
   def require_login
     return if current_user
 
-    redirect_to root_path, alert: "Please log in first."
+    redirect_to login_path, alert: "Please log in first."
   end
 end

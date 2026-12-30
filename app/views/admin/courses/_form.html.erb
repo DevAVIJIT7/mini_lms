@@ -1,0 +1,66 @@
+<%= form_with model: [:admin, @course] do |form| %>
+  <% if @course.errors.any? %>
+    <div class="mb-4 rounded-md bg-red-50 p-4 text-red-700">
+      <ul class="list-disc pl-5">
+        <% @course.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="space-y-5">
+    <div>
+      <%= form.label :title, class: "block font-medium" %>
+      <%= form.text_field :title,
+          required: true,
+          class: "mt-1 w-full rounded-md border p-2" %>
+    </div>
+
+    <div>
+      <%= form.label :description, class: "block font-medium" %>
+      <%= form.text_area :description,
+          rows: 5,
+          class: "mt-1 w-full rounded-md border p-2" %>
+    </div>
+
+    <div>
+      <%= form.label :price_cents, "Price (paise)",
+          class: "block font-medium" %>
+      <%= form.number_field :price_cents,
+          min: 0,
+          step: 1,
+          required: true,
+          class: "mt-1 w-full rounded-md border p-2" %>
+      <p class="mt-1 text-sm text-gray-500">
+        Example: ₹599 = 59900 paise.
+      </p>
+    </div>
+
+    <div>
+      <%= form.label :currency, class: "block font-medium" %>
+      <%= form.select :currency,
+          [["Indian Rupee (INR)", "inr"]],
+          {},
+          class: "mt-1 w-full rounded-md border p-2" %>
+    </div>
+
+    <div>
+      <label class="flex items-center gap-2">
+        <%= form.check_box :published %>
+        Published
+      </label>
+    </div>
+
+    <div>
+      <%= render "asset_upload" %>
+    </div>
+
+    <div>
+      <%= form.submit "Save Course", class: "rounded-md bg-blue-600 px-5 py-2 text-white",
+          data: {
+            course_asset_upload_target: "submit"
+          } %>
+    </div>
+  </div>
+<% end %>

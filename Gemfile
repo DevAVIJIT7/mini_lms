@@ -38,8 +38,8 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", ">= 2.0.3"
-gem "ruby-vips"
+# gem "image_processing", ">= 2.0.3"
+# gem "ruby-vips"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -68,9 +68,11 @@ end
 
 gem "dotenv-rails", groups: [ :development, :test ]
 
+# Authentication
 gem "omniauth"
 gem "omniauth_openid_connect"
 gem "omniauth-rails_csrf_protection"
+gem "omniauth-saml", "2.2.5"
 
 # payment
 gem "stripe"
@@ -85,3 +87,5 @@ group :development, :test do
   gem "shoulda-matchers"
   gem "webmock"
 end
+
+gem "aws-sdk-s3", "~> 1.249"

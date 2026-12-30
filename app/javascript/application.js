@@ -2,3 +2,4 @@
 import "@hotwired/turbo-rails"
 import "controllers"
 import "payment";
+import "courses/asset_upload_controller";
