@@ -1,0 +1,33 @@
+
+<div
+  data-controller="course-asset-upload"
+  data-course-asset-upload-presign-url-value="<%= presign_assets_path %>"
+  data-course-asset-upload-complete-url-template-value="<%= complete_asset_path(id: "ASSET_ID") %>"
+>
+  <label class="mb-2 block font-medium">
+    Select course images
+  </label>
+
+  <input
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    multiple
+    data-course-asset-upload-target="file"
+    data-action="change->course-asset-upload#upload"
+    class="block w-full rounded-md border p-2"
+  >
+
+  <p
+    class="mt-3 text-sm text-gray-600"
+    data-course-asset-upload-target="status"
+  >
+    Select one or more images.
+  </p>
+
+  <div
+    class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3"
+    data-course-asset-upload-target="previews"
+  ></div>
+
+  <div data-course-asset-upload-target="assetIds"></div>
+</div>

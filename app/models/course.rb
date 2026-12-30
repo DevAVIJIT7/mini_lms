@@ -8,6 +8,13 @@ class Course < ApplicationRecord
   has_many :enrollments, dependent: :restrict_with_error
   has_many :users, through: :enrollments
 
+  has_many :assets, as: :attachable, dependent: :restrict_with_error
+
+  has_many :thumbnails,
+           -> { where(purpose: "thumbnail") },
+           class_name: "Asset",
+           as: :attachable
+
   scope :published, -> { where(published: true) }
 
   validates :title, presence: true

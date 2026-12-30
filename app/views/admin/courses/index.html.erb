@@ -1,0 +1,32 @@
+<div class="mx-auto max-w-7xl py-8">
+  <div class="mb-8 flex items-center justify-between">
+    <h1 class="text-3xl font-bold">Manage Courses</h1>
+
+    <%= link_to "Create Course",
+        new_admin_course_path,
+        class: "rounded-md bg-blue-600 px-4 py-2 text-white" %>
+  </div>
+
+  <div class="space-y-4">
+    <% @courses.each do |course| %>
+      <div class="flex items-center justify-between rounded-lg border p-4">
+        <div>
+          <h2 class="font-semibold"><%= course.title %></h2>
+
+          <p class="text-sm text-gray-500">
+            <%= course.currency.upcase %>
+            <%= number_to_currency(course.price_cents / 100.0, unit: "₹") %>
+          </p>
+
+          <p class="text-sm">
+            <%= course.published? ? "Published" : "Draft" %>
+          </p>
+        </div>
+
+        <%= link_to "Edit",
+            edit_admin_course_path(course),
+            class: "text-blue-600 hover:underline" %>
+      </div>
+    <% end %>
+  </div>
+</div>

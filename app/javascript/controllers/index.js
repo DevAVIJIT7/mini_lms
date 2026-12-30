@@ -2,3 +2,9 @@
 import { application } from "controllers/application"
 import { eagerLoadControllersFrom } from "@hotwired/stimulus-loading"
 eagerLoadControllersFrom("controllers", application)
+import CourseAssetUploadController from "courses/asset_upload_controller"
+
+application.register(
+  "course-asset-upload",
+  CourseAssetUploadController
+)

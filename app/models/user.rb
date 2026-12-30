@@ -15,6 +15,13 @@ class User < ApplicationRecord
            through: :enrollments,
            source: :course
 
+  has_many :assets, dependent: :destroy
+
+  has_one :profile_image,
+        -> { where(purpose: "profile") },
+        class_name: "Asset",
+        as: :attachable
+
   validates :email, presence: true
   validates :billing_name, presence: true, on: :update
 end

@@ -37,3 +37,4 @@ vendor/bundle
 
 /app/assets/builds/*
 !/app/assets/builds/.keep
+/config/saml/keycloak_idp_metadata.xml

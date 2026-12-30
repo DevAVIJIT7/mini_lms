@@ -61,6 +61,11 @@
                 method: :post,
                 data: { turbo: false },
                 class: "rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700" %>
+            <%= button_to "Sign in with Keycloak",
+              "/auth/saml",
+              method: :post,
+              data: { turbo: false },
+              class: "rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700" %>
           <% end %>
         </div>
       </div>
